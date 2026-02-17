@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HVAC Analytics Dashboard | Simulation</title>
+  <meta name="description" content="Simulated Google Analytics 4 Dashboard for HVAC & Plumbing in Southwest Florida. Educational tool for students." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo">
+          <span class="material-icons-round logo-icon">analytics</span>
+          <span class="logo-text">AnalyHVAC</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-link active" data-page="dashboard">
+          <span class="material-icons-round nav-icon">home</span>
+          Home
+        </a>
+        <a href="#" class="nav-link" data-page="reports">
+          <span class="material-icons-round nav-icon">insert_chart_outlined</span>
+          Reports
+        </a>
+        <a href="#" class="nav-link" data-page="explore">
+          <span class="material-icons-round nav-icon">explore</span>
+          Explore
+        </a>
+        <a href="#" class="nav-link" data-page="advertising">
+          <span class="material-icons-round nav-icon">campaign</span>
+          Advertising
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="admin-link">
+          <span class="material-icons-round nav-icon">settings</span>
+          Admin
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main">
+
+      <!-- ===== DASHBOARD PAGE ===== -->
+      <div id="page-dashboard" class="page">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Reports snapshot</h1>
+            <p class="subtitle">Southwest Florida HVAC &amp; Plumbing Data</p>
+          </div>
+          <div class="controls">
+            <label class="control-label">
+              <input type="checkbox" id="compare-toggle" /> Compare
+            </label>
+            <select id="date-range" class="select-input">
+              <option value="18m">Last 18 Months</option>
+              <option value="90d">Last 90 Days</option>
+              <option value="30d" selected>Last 30 Days</option>
+              <option value="7d">Last 7 Days</option>
+              <option disabled>--- Months ---</option>
+              <option value="month-0">Current Month</option>
+              <option value="month-1">Last Month</option>
+              <option value="month-2">2 Months Ago</option>
+              <option value="month-3">3 Months Ago</option>
+              <option value="month-6">6 Months Ago</option>
+              <option value="month-12">12 Months Ago</option>
+            </select>
+            <div class="user-profile">
+              <div class="avatar">S</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="scorecards-grid" id="dashboard-scorecards"></div>
+
+        <div class="charts-grid">
+          <div class="chart-card card span-2">
+            <h3 class="chart-title">Users over time</h3>
+            <div class="chart-container">
+              <canvas id="users-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card card">
+            <h3 class="chart-title">Users by City</h3>
+            <div class="chart-container">
+              <canvas id="city-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card card span-2">
+            <h3 class="chart-title">Views by Page and Screen Class</h3>
+            <div class="table-container" id="pages-table-container"></div>
+          </div>
+
+          <div class="chart-card card">
+            <h3 class="chart-title">Event Count by Name</h3>
+            <div class="list-container" id="events-list"></div>
+          </div>
+
+          <div class="chart-card card span-2">
+            <h3 class="chart-title">Revenue &amp; Conversions (Seasonality Impact)</h3>
+            <div class="chart-container">
+              <canvas id="revenue-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== REPORTS PAGE ===== -->
+      <div id="page-reports" class="page hidden">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Reports snapshot</h1>
+            <p class="subtitle">Detailed analysis of your HVAC &amp; Plumbing traffic.</p>
+          </div>
+        </header>
+        <div class="scorecards-grid" id="reports-scorecards"></div>
+        <div class="chart-card card" style="margin-top:1.5rem;">
+          <h3 class="chart-title">Traffic Acquisition</h3>
+          <div class="chart-container chart-container-lg">
+            <canvas id="reports-traffic-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== EXPLORE PAGE ===== -->
+      <div id="page-explore" class="page hidden">
+        <header class="generic-header">
+          <h1 class="generic-title">Explorations</h1>
+          <p class="generic-subtitle">Start a new exploration to uncover deeper insights.</p>
+        </header>
+        <div class="generic-grid">
+          <div class="generic-card">
+            <div class="generic-card-icon"><span class="material-icons-round">list</span></div>
+            <div>
+              <div class="generic-card-title">Free form</div>
+              <div class="generic-card-desc">Explore your data with a flexible canvas.</div>
+            </div>
+          </div>
+          <div class="generic-card">
+            <div class="generic-card-icon"><span class="material-icons-round">timeline</span></div>
+            <div>
+              <div class="generic-card-title">Funnel exploration</div>
+              <div class="generic-card-desc">Visualize the steps your users take to complete tasks.</div>
+            </div>
+          </div>
+          <div class="generic-card">
+            <div class="generic-card-icon"><span class="material-icons-round">map</span></div>
+            <div>
+              <div class="generic-card-title">Path exploration</div>
+              <div class="generic-card-desc">Understand how users navigate your app.</div>
+            </div>
+          </div>
+          <div class="generic-card">
+            <div class="generic-card-icon"><span class="material-icons-round">pie_chart</span></div>
+            <div>
+              <div class="generic-card-title">Segment overlap</div>
+              <div class="generic-card-desc">See how different user segments relate to each other.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ADVERTISING PAGE ===== -->
+      <div id="page-advertising" class="page hidden">
+        <header class="generic-header">
+          <h1 class="generic-title">Advertising Snapshot</h1>
+          <p class="generic-subtitle">Analyze conversion paths and attribution models.</p>
+        </header>
+        <div class="generic-grid">
+          <div class="generic-card">
+            <div class="generic-card-icon"><span class="material-icons-round">trending_up</span></div>
+            <div>
+              <div class="generic-card-title">Performance</div>
+              <div class="generic-card-desc">Evaluate campaign performance across channels.</div>
+            </div>
+          </div>
+          <div class="generic-card">
+            <div class="generic-card-icon"><span class="material-icons-round">monetization_on</span></div>
+            <div>
+              <div class="generic-card-title">Conversion Paths</div>
+              <div class="generic-card-desc">See the most common paths users take to convert.</div>
+            </div>
+          </div>
+          <div class="generic-card">
+            <div class="generic-card-icon"><span class="material-icons-round">ads_click</span></div>
+            <div>
+              <div class="generic-card-title">Model Comparison</div>
+              <div class="generic-card-desc">Compare different attribution models.</div>
+            </div>
+          </div>
+          <div class="generic-card">
+            <div class="generic-card-icon"><span class="material-icons-round">campaign</span></div>
+            <div>
+              <div class="generic-card-title">Campaigns</div>
+              <div class="generic-card-desc">View detailed campaign metrics.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== ONBOARDING MODAL ===== -->
+  <div id="onboarding-overlay" class="modal-overlay">
+    <div class="modal glass">
+      <div class="modal-header">
+        <h2>Welcome to Simulated Analytics</h2>
+        <button class="modal-close" id="modal-close">
+          <span class="material-icons-round">close</span>
+        </button>
+      </div>
+      <div class="modal-content">
+        <p>This is a simulated Google Analytics 4 (GA4) dashboard designed for educational purposes.</p>
+        <ul class="features-list">
+          <li>
+            <span class="material-icons-round list-icon">data_usage</span>
+            <span><strong>Simulated Data:</strong> 18 months of realistic HVAC &amp; Plumbing data for Southwest Florida.</span>
+          </li>
+          <li>
+            <span class="material-icons-round list-icon">wb_sunny</span>
+            <span><strong>Seasonal Trends:</strong> Observe peaks in Summer (AC) and Winter (Heating).</span>
+          </li>
+          <li>
+            <span class="material-icons-round list-icon">place</span>
+            <span><strong>Local Context:</strong> Data tailored for Lee County, Fort Myers, Lehigh Acres, and Naples.</span>
+          </li>
+          <li>
+            <span class="material-icons-round list-icon">lock_open</span>
+            <span><strong>No Login Required:</strong> Instant access for students and educators.</span>
+          </li>
+        </ul>
+        <p class="modal-note">Explore reports, analyze trends, and practice data interpretation without privacy concerns.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="primary-button" id="modal-cta">
+          <span>Get Started</span>
+          <span class="material-icons-round">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
