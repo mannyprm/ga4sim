@@ -299,7 +299,7 @@ const Advertising: React.FC = () => {
               <Pie data={ATTRIBUTION} cx="50%" cy="45%" innerRadius={60} outerRadius={95} paddingAngle={3} dataKey="value" label={({ value }) => `${value}%`} labelLine={false}>
                 {ATTRIBUTION.map((_, i) => <Cell key={i} fill={ATTR_COLORS[i]} />)}
               </Pie>
-              <Tooltip formatter={(value: number) => [`${value}%`, 'Share']} />
+              <Tooltip formatter={(value: number | undefined) => [`${value ?? 0}%`, 'Share']} />
               <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: '12px', color: 'var(--text-secondary)' }} />
             </PieChart>
           </ResponsiveContainer>
